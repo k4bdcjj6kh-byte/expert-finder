@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b31">
+  <title>Expert Finder — Space intelligence, connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Expert Finder home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4.5 23.1 16.9 35.5 20l-12.4 3.1L20 35.5l-3.1-12.4L4.5 20l12.4-3.1L20 4.5Z" fill="currentColor"/><circle cx="20" cy="20" r="3.2" fill="#101b31"/></svg>
+        </span>
+        <span class="brand-copy"><strong>orbit<span>index</span></strong><small>EXPERT INTELLIGENCE</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#collection">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h7v6H4zm9 0h7v6h-7zm-9 8h7v5H4zm9 0h7v5h-7z"/></svg>
+          Expert collection
+        </a>
+        <a class="nav-item" href="#collect">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+          Collect from a page
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="source-card">
+        <span class="source-orbit" aria-hidden="true"><span></span></span>
+        <div><strong>Public sources</strong><p>Collect speaker details from public event pages.</p></div>
+        <span class="source-status"><i></i> READY</span>
+      </div>
+      <div class="sidebar-footer">
+        <span class="avatar-small">EF</span>
+        <span><strong>Research workspace</strong><small>Local collection</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong>Expert collection</strong></div>
+        <div class="topbar-right"><span class="saved-indicator"><i></i> Saved locally</span><span class="avatar-top">R</span></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span></span> YOUR RESEARCH, IN ONE PLACE</div>
+            <h1>Expert <span>collection</span></h1>
+            <p class="page-subtitle">Discover the people shaping the future of space.</p>
+          </div>
+          <a class="primary-button top-action" href="#collect">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Collect experts
+          </a>
+        </section>
+
+        <section class="metrics" aria-label="Collection overview">
+          <article class="metric-card">
+            <div class="metric-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H7.4A3.4 3.4 0 0 0 4 18.4V20m6.7-8a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9.3 8v-1.6a3.4 3.4 0 0 0-2.6-3.3m-1.1-11a4 4 0 0 1 0 7.8"/></svg></div>
+            <div><span class="metric-label">TOTAL EXPERTS</span><strong class="metric-value">{{ experts|length }}</strong><span class="metric-note">in your collection</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.3 5.1 3.3 8.5s-1.1 6.2-3.3 8.5C9.8 18.2 8.7 15.4 8.7 12S9.8 5.8 12 3.5Z"/></svg></div>
+            <div><span class="metric-label">DATA SOURCE</span><strong class="metric-value metric-text">Public web</strong><span class="metric-note">source pages attributed</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.7 9l6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3L9.3 9 12 3.5Z"/></svg></div>
+            <div><span class="metric-label">COLLECTION STATUS</span><strong class="metric-value metric-text">Up to date</strong><span class="metric-note">ready for your next search</span></div>
+          </article>
+        </section>
+
+        <section id="collect" class="collect-panel">
+          <div class="panel-heading">
+            <div class="panel-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M6.5 4v7m11-7v7M5 12h14v8H5zM9 16h6"/></svg></div>
+            <div><h2>Collect from a public page</h2><p>Enter an event page to find and save its listed experts.</p></div>
+            <span class="panel-step">01 <span>/ 01</span></span>
+          </div>
+
+          {% if errors %}
+            <div class="notice error" role="alert">
+              <span class="notice-icon">!</span>
+              <div><strong>Please check the details below</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+            </div>
+          {% elif notice %}
+            <div class="notice {{ notice_kind }}" role="status">
+              <span class="notice-icon">{% if notice_kind == "error" %}!{% elif notice_kind == "info" %}i{% else %}✓{% endif %}</span>
+              <div><strong>{{ notice }}</strong></div>
+            </div>
+          {% endif %}
+
+          <form action="{{ url_for('search') }}" method="post" class="collect-form">
+            <div class="form-row">
+              <div class="field field-url">
+                <label for="url">PUBLIC PAGE URL</label>
+                <div class="input-wrap url-input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.3 5.1 3.3 8.5s-1.1 6.2-3.3 8.5C9.8 18.2 8.7 15.4 8.7 12S9.8 5.8 12 3.5Z"/></svg>
+                  <input id="url" name="url" type="url" inputmode="url" placeholder="https://www.spacefoundation.org/events/..." value="{{ form.url }}" required>
+                  <span class="input-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg> PUBLIC</span>
+                </div>
+                <span class="field-hint">We'll only access publicly available pages.</span>
+              </div>
+              <div class="field field-limit">
+                <label for="limit">MAX. EXPERTS</label>
+                <div class="input-wrap">
+                  <input id="limit" name="limit" type="number" min="1" max="100" step="1" value="{{ form.limit }}" required>
+                  <span class="number-suffix">records</span>
+                </div>
+                <span class="field-hint">Choose between 1 and 100.</span>
+              </div>
+            </div>
+
+            <div class="form-bottom">
+              <fieldset class="save-choice">
+                <legend>SAVED COLLECTION</legend>
+                <label class="radio-option">
+                  <input type="radio" name="mode" value="retain" {% if form.mode == "retain" %}checked{% endif %}>
+                  <span class="radio-dot"></span><span><strong>Retain &amp; add</strong><small>Keep saved experts and add new ones.</small></span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="mode" value="replace" {% if form.mode == "replace" %}checked{% endif %}>
+                  <span class="radio-dot"></span><span><strong>Replace collection</strong><small>Start fresh with this page's experts.</small></span>
+                </label>
+              </fieldset>
+              <button class="primary-button submit-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+                Find experts
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+          <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 3 8.2 7 10 4-1.8 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Your collection is stored on this device and stays under your control.</div>
+        </section>
+
+        <section id="collection" class="results-section">
+          <div class="results-heading">
+            <div><div class="section-kicker">YOUR LIBRARY</div><h2>Saved experts <span class="count-pill">{{ experts|length }}</span></h2></div>
+            {% if experts %}<span class="sort-label"><span class="online-dot"></span> Alphabetical order</span>{% endif %}
+          </div>
+
+          {% if experts %}
+            <div class="expert-grid">
+              {% for expert in experts %}
+                <article class="expert-card">
+                  <div class="expert-card-top">
+                    <div class="expert-monogram monogram-{{ loop.index0 % 5 }}">{{ expert.name[:1]|upper }}</div>
+                    <a class="source-link" href="{{ expert.source_url }}" target="_blank" rel="noopener noreferrer" aria-label="View source page for {{ expert.name }}">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m-.5-4.5L11 13m5-1v6H5V7h6"/></svg>
+                    </a>
+                  </div>
+                  <h3>{{ expert.name }}</h3>
+                  <p class="expert-role">{{ expert.role or "Space industry expert" }}</p>
+                  <div class="expert-org"><span class="org-mark">{{ expert.organization[:1]|upper if expert.organization else "O" }}</span><span>{{ expert.organization or "Organization not listed" }}</span></div>
+                  <div class="expert-card-footer"><span>PUBLIC PROFILE</span><a href="{{ expert.source_url }}" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div>
+                </article>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty-state">
+              <div class="empty-art" aria-hidden="true"><span class="empty-star star-one">✦</span><span class="empty-star star-two">✧</span><div class="empty-orbit orbit-one"></div><div class="empty-orbit orbit-two"></div><div class="empty-planet"></div></div>
+              <h3>Your next great connection starts here</h3>
+              <p>Collect experts from a public event page and build your own space-industry directory.</p>
+              <a class="text-link" href="#collect">Add your first experts <span aria-hidden="true">→</span></a>
+            </div>
+          {% endif %}
+        </section>
+        <footer class="page-footer"><span>ORBITINDEX <span class="footer-dot">·</span> EXPERT INTELLIGENCE</span><span>Built for thoughtful research <span class="footer-heart">✦</span></span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

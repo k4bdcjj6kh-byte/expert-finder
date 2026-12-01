@@ -1,0 +1,7 @@
+.venv/
+.venv-local/
+.gh-config/
+__pycache__/
+*.py[cod]
+/instance/
+.DS_Store
